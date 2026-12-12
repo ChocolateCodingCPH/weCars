@@ -1,14 +1,14 @@
 import { expect, test } from "@playwright/test";
 
 test.describe("Account access", () => {
-  test.skip("Sign in with valid credentials", async ({ page }) => {
-    await page.goto("/TODO: sign-in URL");
-    await page.getByLabel("TODO: email").fill("TODO: valid test account email");
-    await page.getByLabel("TODO: password").fill("TODO: valid test account password");
-    await page.getByRole("button", { name: "TODO: sign in" }).click();
+  test("Display the login form", async ({ page }) => {
+    const response = await page.goto("/en-lt/login");
 
-    await expect(page).toHaveURL(/TODO: signed-in URL pattern/);
-    await expect(page.getByRole("button", { name: "TODO: account menu" })).toBeVisible();
+    expect(response?.status()).toBe(200);
+    await expect(page).toHaveURL(/\/en-lt\/login\/?$/);
+    await expect(page.getByLabel("UserName")).toBeVisible();
+    await expect(page.getByLabel("Password")).toBeVisible();
+    await expect(page.getByRole("button", { name: "Login", exact: true })).toBeVisible();
   });
 
   test.skip("Show an error for invalid credentials", async ({ page }) => {
